@@ -1,0 +1,130 @@
+{
+  "Classic U-Net": {
+    "benign": {
+      "accuracy": 94.1,
+      "precision": 56.77,
+      "sensitivity": 76.03,
+      "specificity": 96.89,
+      "dice": 59.69,
+      "iou": 48.98,
+      "hd95": 171.32,
+      "assd": 67.14
+    },
+    "malignant": {
+      "accuracy": 90.09,
+      "precision": 70.45,
+      "sensitivity": 61.18,
+      "specificity": 96.39,
+      "dice": 61.11,
+      "iou": 48.56,
+      "hd95": 126.22,
+      "assd": 52.88
+    },
+    "overall": {
+      "accuracy": 92.79,
+      "precision": 61.24,
+      "sensitivity": 71.18,
+      "specificity": 96.73,
+      "dice": 60.16,
+      "iou": 48.84,
+      "hd95": 156.6,
+      "assd": 62.48
+    }
+  },
+  "UNet++": {
+    "benign": {
+      "accuracy": 92.43,
+      "precision": 47.08,
+      "sensitivity": 71.67,
+      "specificity": 95.9,
+      "dice": 49.79,
+      "iou": 38.0,
+      "hd95": 183.59,
+      "assd": 73.01
+    },
+    "malignant": {
+      "accuracy": 89.03,
+      "precision": 72.6,
+      "sensitivity": 50.51,
+      "specificity": 97.47,
+      "dice": 54.27,
+      "iou": 41.02,
+      "hd95": 118.27,
+      "assd": 49.13
+    },
+    "overall": {
+      "accuracy": 91.32,
+      "precision": 55.42,
+      "sensitivity": 64.76,
+      "specificity": 96.42,
+      "dice": 51.25,
+      "iou": 38.98,
+      "hd95": 162.26,
+      "assd": 65.21
+    }
+  },
+  "RepSegNet V1": {
+    "benign": {
+      "accuracy": 93.87,
+      "precision": 59.53,
+      "sensitivity": 74.35,
+      "specificity": 96.98,
+      "dice": 61.76,
+      "iou": 50.37,
+      "hd95": 166.15,
+      "assd": 59.3
+    },
+    "malignant": {
+      "accuracy": 89.6,
+      "precision": 70.39,
+      "sensitivity": 55.66,
+      "specificity": 96.49,
+      "dice": 55.1,
+      "iou": 42.45,
+      "hd95": 122.04,
+      "assd": 45.6
+    },
+    "overall": {
+      "accuracy": 92.48,
+      "precision": 63.08,
+      "sensitivity": 68.25,
+      "specificity": 96.82,
+      "dice": 59.58,
+      "iou": 47.79,
+      "hd95": 151.75,
+      "assd": 54.83
+    }
+  },
+  "RepSegNet V2 (Proposed)": {
+    "benign": {
+      "accuracy": 96.85,
+      "precision": 79.88,
+      "sensitivity": 87.63,
+      "specificity": 98.09,
+      "dice": 82.59,
+      "iou": 75.57,
+      "hd95": 41.36,
+      "assd": 16.96
+    },
+    "malignant": {
+      "accuracy": 93.47,
+      "precision": 73.33,
+      "sensitivity": 78.2,
+      "specificity": 95.72,
+      "dice": 71.61,
+      "iou": 62.57,
+      "hd95": 84.73,
+      "assd": 40.0
+    },
+    "overall": {
+      "accuracy": 95.75,
+      "precision": 77.74,
+      "sensitivity": 84.55,
+      "specificity": 97.31,
+      "dice": 79.01,
+      "iou": 71.33,
+      "hd95": 55.52,
+      "assd": 24.48
+    }
+  }
+}

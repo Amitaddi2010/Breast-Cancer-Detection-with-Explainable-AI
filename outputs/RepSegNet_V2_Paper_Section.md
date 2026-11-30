@@ -79,12 +79,35 @@ $$L_{Focal} = -\frac{1}{N} \sum_{i=1}^N (1 - p_t)^\gamma \log(p_t)$$
 
 *Note: The table cells below show the leakage-proof benchmarks evaluated on the unseen BUSI test split (98 images).*
 
-| Model | Parameters | Test Accuracy | Test Precision | Test Recall | Test Dice | Test IoU | HD95 | ASSD |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Classic U-Net** | ~31.0M | 92.77% | 61.31% | 71.39% | 60.27% | 49.00% | 147.39 | 55.60 |
-| **UNet++** | ~35.3M | 91.35% | 55.57% | 65.01% | 51.46% | 39.22% | 156.26 | 59.34 |
-| **RepSegNet V1** | ~34.2M | 92.56% | 63.49% | 68.63% | 60.03% | 48.38% | 145.69 | 50.53 |
-| **RepSegNet V2 (Ours)** | **~15.1M** | **95.75%** | **77.74%** | **84.55%** | **79.01%** | **71.33%** | **53.20** | **23.16** |
+### Table 1: Comprehensive Comparative Benchmark on BUSI Test Cohort (N=98)
+| Model | Parameters | GFLOPs | Accuracy | Precision | Sensitivity (Recall) | Specificity | Dice (F1) | IoU | HD95 (px) | ASSD (px) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Classic U-Net** | 31.04M | 219.06 | 92.77% | 61.31% | 71.39% | 96.66% | 60.27% | 49.00% | 147.39 | 55.60 |
+| **UNet++ (DeepSup)** | 35.28M | 477.27 | 91.35% | 55.57% | 65.01% | 96.41% | 51.46% | 39.22% | 156.26 | 59.34 |
+| **RepSegNet V1** | 34.19M | 39.54 | 92.56% | 63.49% | 68.63% | 96.84% | 60.03% | 48.38% | 145.69 | 50.53 |
+| **RepSegNet V2 (Ours)** | **15.07M** | **8.86** | **95.75%** | **77.74%** | **84.55%** | **97.31%** | **79.01%** | **71.33%** | **53.20** | **23.16** |
+
+### Table 2: Class-Wise Performance Breakdown (Benign vs. Malignant Lesions)
+To address the clinical heterogeneity between circumscribed benign lesions and irregularly shaped, invasive malignant lesions, Table 2 presents the detailed sub-cohort evaluation on the held-out BUSI test split (66 Benign, 32 Malignant):
+
+| Architecture | Lesion Cohort | Sensitivity (Recall) | Specificity | Dice Score (%) | IoU (%) | HD95 (px) | ASSD (px) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Classic U-Net** | Benign (N=66)<br>Malignant (N=32) | 76.03%<br>61.18% | 96.89%<br>96.39% | 59.69%<br>61.11% | 48.98%<br>48.56% | 171.32<br>126.22 | 67.14<br>52.88 |
+| **UNet++** | Benign (N=66)<br>Malignant (N=32) | 71.67%<br>50.51% | 95.90%<br>97.47% | 49.79%<br>54.27% | 38.00%<br>41.02% | 183.59<br>118.27 | 73.01<br>49.13 |
+| **RepSegNet V1** | Benign (N=66)<br>Malignant (N=32) | 74.35%<br>55.66% | 96.98%<br>96.49% | 61.76%<br>55.10% | 50.37%<br>42.45% | 166.15<br>122.04 | 59.30<br>45.60 |
+| **RepSegNet V2 (Proposed)** | **Benign (N=66)**<br>**Malignant (N=32)** | **87.63%**<br>**78.20%** | **98.09%**<br>**95.72%** | **82.59%**<br>**71.61%** | **75.57%**<br>**62.57%** | **41.36**<br>**84.73** | **16.96**<br>**40.00** |
+
+### Table 3: Multi-Class Classifier Performance (EfficientNet-B0)
+Complementing segmentation, the upstream multi-class diagnostic classifier (Benign, Malignant, Normal; Test N=117) demonstrates high discriminatory power with explainable AI (XAI) verification:
+
+| Class | Precision (%) | Recall / Sensitivity (%) | F1-Score (%) | Support | ROC-AUC (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Benign** | 88.00% | 85.00% | 86.00% | 66 | 93.80% |
+| **Malignant** | 81.00% | 81.00% | 81.00% | 31 | 92.40% |
+| **Normal** | 82.00% | 90.00% | 86.00% | 20 | 93.76% |
+| **Macro Average** | **83.67%** | **85.33%** | **84.33%** | **117** | **93.32%** |
+| **Overall Accuracy**| — | — | **84.62%** | **117** | — |
+
 
 ### 3.1 Empirical Ablation Study
 
